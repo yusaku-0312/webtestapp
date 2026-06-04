@@ -1,0 +1,109 @@
+---
+import TurnstileWidget from "./TurnstileWidget.astro";
+---
+
+<form class="contact-form" action="/api/contact" method="post" data-contact-form novalidate>
+  <div class="form-grid">
+    <label class="field">
+      <span>会社名</span>
+      <input type="text" name="company" maxlength="100" autocomplete="organization" />
+    </label>
+
+    <label class="field">
+      <span>お名前 <strong>必須</strong></span>
+      <input type="text" name="name" required maxlength="100" autocomplete="name" />
+    </label>
+
+    <label class="field field-wide">
+      <span>メールアドレス <strong>必須</strong></span>
+      <input type="email" name="email" required maxlength="254" autocomplete="email" />
+    </label>
+
+    <label class="field field-wide">
+      <span>お問い合わせ内容 <strong>必須</strong></span>
+      <textarea name="message" required minlength="10" maxlength="5000" rows="9"></textarea>
+    </label>
+  </div>
+
+  <label class="consent-field">
+    <input type="checkbox" name="consent" required />
+    <span><a href="/privacy">プライバシーポリシー</a>に同意します</span>
+  </label>
+
+  <TurnstileWidget />
+
+  <p class="form-error" data-contact-error role="alert" aria-live="polite" hidden>
+    送信に失敗しました。時間をおいて再度お試しください。
+  </p>
+
+  <button class="button button-primary" type="submit" data-contact-submit>送信する</button>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const submitButton = document.querySelector<HTMLButtonElement>("[data-contact-submit]");
+  const errorMessage = document.querySelector<HTMLElement>("[data-contact-error]");
+
+  const resetTurnstile = () => {
+    const turnstileWindow = window as Window & {
+      turnstile?: { reset?: () => void };
+    };
+    turnstileWindow.turnstile?.reset?.();
+  };
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const formData = new FormData(form);
+    const payload = {
+      company: formData.get("company") ?? "",
+      name: formData.get("name") ?? "",
+      email: formData.get("email") ?? "",
+      message: formData.get("message") ?? "",
+      consent: formData.get("consent") === "on",
+      "cf-turnstile-response": formData.get("cf-turnstile-response") ?? ""
+    };
+
+    if (errorMessage) {
+      errorMessage.hidden = true;
+    }
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "送信中";
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+      const result = (await response.json()) as { ok?: boolean };
+
+      if (response.ok && result.ok) {
+        window.location.assign("/thanks");
+        return;
+      }
+
+      throw new Error("Contact request failed.");
+    } catch {
+      if (errorMessage) {
+        errorMessage.hidden = false;
+      }
+      resetTurnstile();
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "送信する";
+      }
+    }
+  });
+</script>

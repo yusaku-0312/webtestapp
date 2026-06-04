@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Service"
+  description="Web制作、問い合わせ導線、AI/DX活用支援の提供範囲と進め方を紹介します。"
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Service</p>
+      <h1>サービス紹介</h1>
+      <p class="lead">小規模なBtoBサイトを短く立ち上げ、公開後に改善しやすい形で整えます。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">What we do</p>
+        <h2>提供サービス</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>サービスサイト制作</h3>
+          <p>トップ、サービス紹介、事業者紹介、問い合わせ、プライバシーポリシーを含む基本構成を制作します。</p>
+        </article>
+        <article class="card">
+          <h3>問い合わせ基盤</h3>
+          <p>Turnstile、D1保存、メール通知を組み合わせ、フォーム送信をサーバー側で安全に処理します。</p>
+        </article>
+        <article class="card">
+          <h3>AI/DX支援</h3>
+          <p>問い合わせ対応、社内ドキュメント、定型業務の整理など、Webサイト周辺の運用改善を支援します。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container split-list">
+      <div>
+        <p class="eyebrow">Scope</p>
+        <h2>対応範囲</h2>
+      </div>
+      <ul class="check-list">
+        <li>ページ構成と掲載文言の整理</li>
+        <li>Astroによる静的サイト実装</li>
+        <li>Cloudflare Pages Functionsによる問い合わせAPI</li>
+        <li>D1への問い合わせ保存</li>
+        <li>Resendを使った管理者向け通知</li>
+        <li>公開前の基本的な動作確認</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Process</p>
+        <h2>進め方</h2>
+      </div>
+      <div class="steps">
+        <article>
+          <span>01</span>
+          <h3>目的整理</h3>
+          <p>誰に何を伝え、どの問い合わせにつなげるかを確認します。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>設計・実装</h3>
+          <p>ページ、フォーム、サーバー側処理、保存先を分けて実装します。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>公開・改善</h3>
+          <p>PagesのテストURLで確認し、必要に応じて独自ドメインやRate Limitingを追加します。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Webサイトと問い合わせ導線をまとめて相談する</h2>
+      <a class="button button-primary" href="/contact">問い合わせる</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout
+  title="Contact"
+  description="Web制作、AI/DX支援、問い合わせフォーム付きサイト構築に関する相談フォームです。"
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Contact</p>
+      <h1>お問い合わせ</h1>
+      <p class="lead">ご相談内容を確認し、必要に応じて折り返しご連絡します。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <h2>相談内容をお送りください</h2>
+        <p>
+          サイト制作、問い合わせ導線、AI/DX活用など、検討段階の内容でも送信できます。
+          内部の処理状況やエラー詳細は画面には表示されません。
+        </p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

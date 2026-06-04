@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About"
+  description="事業概要、支援方針、セキュリティと運用面への考え方を紹介します。"
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">About</p>
+      <h1>事業者紹介</h1>
+      <p class="lead">Webサイト制作とAI/DX活用を通じて、事業の情報発信と運用改善を支援します。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-column">
+      <div>
+        <p class="eyebrow">Company</p>
+        <h2>事業概要</h2>
+      </div>
+      <div class="prose">
+        <p>
+          BtoBサービス、専門職、地域事業者向けに、Webサイトの設計・実装・運用改善を行う制作パートナーです。
+          掲載情報の整理から、問い合わせ導線、公開後の改善までを一貫して支援します。
+        </p>
+        <p>このページの事業者情報はテンプレート用の仮情報です。実在の個人名、住所、連絡先は掲載していません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container two-column">
+      <div>
+        <p class="eyebrow">Policy</p>
+        <h2>支援方針</h2>
+      </div>
+      <div class="prose">
+        <p>
+          見た目だけでなく、問い合わせの質、更新しやすさ、公開後の安全性を重視します。
+          最初から大きな仕組みにせず、必要な機能を分離して小さく導入できる状態を目指します。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Operation</p>
+        <h2>セキュリティと運用面への配慮</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>サーバー側検証</h3>
+          <p>ブラウザ側の入力補助に依存せず、問い合わせAPI側で受理条件を判定します。</p>
+        </article>
+        <article class="card">
+          <h3>Secret管理</h3>
+          <p>APIキーやSecretはコードに含めず、Cloudflareの環境変数やSecretsで扱います。</p>
+        </article>
+        <article class="card">
+          <h3>公開後の拡張</h3>
+          <p>独自ドメイン、WAF、Rate Limiting、管理画面などを後から追加しやすい構成を保ちます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/service", label: "Service" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" }
+];
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="/" aria-label="CF Contact Site Home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>CF Contact Site</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      {
+        navItems.map((item) => {
+          const normalized = item.href === "/" ? "/" : item.href;
+          const isCurrent = pathname === normalized;
+          return (
+            <a href={item.href} aria-current={isCurrent ? "page" : undefined}>
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
